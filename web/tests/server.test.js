@@ -133,7 +133,7 @@ test("homepage serves the public foundation with local scripts and wallet suppor
   const scriptTags = html.match(/<script\b[^>]*>/gi) || [];
   assert.deepEqual(
     scriptTags.map((tag) => /src="([^"]+)"/.exec(tag)[1]),
-      ["/nav.js", "/wallet-core.js", "/wallet-discovery.js", "/wallet-home.js", "/theme.js"]
+      ["/nav.js", "/wallet-core.js", "/wallet-discovery.js", "/wallet-home.js", "/theme.js", "/smartsupp.js"]
 
   );
   assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)/i);
