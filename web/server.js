@@ -50,6 +50,7 @@ const ROUTES = {
   "/nav.js": path.join(WEB_ROOT, "nav.js"),
   "/wallet-home.js": path.join(WEB_ROOT, "wallet-home.js"),
   "/theme.js": path.join(WEB_ROOT, "theme.js"),
+  "/smartsupp.js": path.join(WEB_ROOT, "smartsupp.js"),
   "/assets/brand/usol-logo.png": path.join(WEB_ROOT, "assets", "brand", "usol-logo.png"),
   "/logo.svg": path.join(REPO_ROOT, "logo.svg"),
   "/logo.png": path.join(REPO_ROOT, "logo.png")
