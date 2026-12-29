@@ -133,7 +133,7 @@ test("homepage serves the public foundation with local scripts and wallet suppor
   const scriptTags = html.match(/<script\b[^>]*>/gi) || [];
   assert.deepEqual(
     scriptTags.map((tag) => /src="([^"]+)"/.exec(tag)[1]),
-      ["/nav.js", "/wallet-core.js", "/wallet-discovery.js", "/wallet-home.js", "/theme.js"]
+      ["/nav.js", "/wallet-core.js", "/wallet-discovery.js", "/wallet-home.js", "/theme.js", "/smartsupp.js"]
 
   );
   assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)/i);
@@ -253,6 +253,26 @@ test("mint copy script is served and contains no wallet or transaction code", as
     script,
     /signTransaction|signMessage|sendTransaction|window\.phantom|Keypair|privateKey|fetch\(|XMLHttpRequest/
   );
+});
+
+test("Smartsupp Live Chat loads once from the shared script on every page", async () => {
+  const response = await fetch(`${base}/smartsupp.js`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /javascript/);
+
+  const script = await response.text();
+  assert.match(script, /2f97beb9e4e795e85479b5a68e181af0b1ba254a/);
+  assert.match(script, /https:\/\/www\.smartsuppchat\.com\/loader\.js\?/);
+  // Re-including the file never injects the vendor loader twice.
+  assert.match(script, /__smartsuppLoaderRequested/);
+
+  for (const route of ["/", "/project-information", "/support"]) {
+    const html = await (await fetch(`${base}${route}`)).text();
+    const references = html.match(/<script\b[^>]*src="\/smartsupp\.js"[^>]*>/gi) || [];
+    assert.equal(references.length, 1, `${route} loads the Smartsupp loader exactly once`);
+    // The vendor loader is injected by the local script, never inline in the markup.
+    assert.doesNotMatch(html, /smartsuppchat\.com/, `${route} keeps the vendor URL out of the markup`);
+  }
 });
 
 test("project information page is served with its three section anchors", async () => {
